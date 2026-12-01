@@ -120,7 +120,5 @@
         </div>
         <p class="copyright">&copy; 2026 StudyNest. All rights reserved.</p>
     </footer>
-?>
 </body>
-
 </html>
