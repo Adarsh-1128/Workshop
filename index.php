@@ -1,3 +1,57 @@
+<?php
+require_once 'functions.php';
+require_once 'functions.php';
+
+$courses = [
+    [
+        "title" => "Algebra Essentials",
+        "description" => "Notes and worked examples.",
+        "image" => "image/algebra.jpg",
+        "alt" => "Algebra equations on a notebook",
+        "category" => ["Type" => "Notes", "Level" => "Beginner", "Length" => "4 weeks"]
+    ],
+    [
+        "title" => "Computer Science Papers",
+        "description" => "Past papers with marking schemes.",
+        "image" => "image/computer.jpg",
+        "alt" => "Laptop showing program code",
+        "category" => ["Type" => "Past Papers", "Level" => "Intermediate", "Length" => "6 weeks"]
+    ],
+    [
+        "title" => "Motion and Forces",
+        "description" => "A short video lesson series.",
+        "image" => "image/force.jpg",
+        "alt" => "Physics equipment on a desk",
+        "category" => ["Type" => "Video", "Level" => "Beginner", "Length" => "3 weeks"]
+    ],
+    [
+        "title" => "Essay Writing Guide",
+        "description" => "Plan, write and edit a strong essay.",
+        "image" => "image/essay.jpg",
+        "alt" => "Person writing an essay",
+        "category" => ["Type" => "Study Guide", "Level" => "Beginner", "Length" => "2 weeks"]
+    ],
+    [
+        "title" => "Cell Biology Quizzes",
+        "description" => "Timed practice quizzes with answers.",
+        "image" => "image/cell.jpg",
+        "alt" => "Microscope in a biology lab",
+        "category" => ["Type" => "Quiz", "Level" => "Advanced", "Length" => "5 weeks"]
+    ],
+    [
+        "title" => "Report Templates",
+        "description" => "Ready-made layouts for reports.",
+        "image" => "image/report.jpg",
+        "alt" => "Team planning on a whiteboard",
+        "category" => ["Type" => "Templates", "Level" => "Intermediate", "Length" => "1 week"]
+    ],
+];
+
+$beginnerCourses = getCoursesByLevel($courses, "Beginner");
+$summaries = getCourseSummaries($courses);
+$totalWeeks = getTotalWeeks($courses);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -24,6 +78,7 @@
         </nav>
         <a href="#" class="login">Log in</a>
     </header>
+
     <main>
         <section id="Home" class="hero">
             <div class="hero-text">
@@ -36,6 +91,7 @@
                 <figcaption>Students sharing notes in a study group.</figcaption>
             </figure>
         </section>
+
         <section id="About">
             <h2>Why StudyNest?</h2>
             <div class="features">
@@ -53,47 +109,42 @@
                 </article>
             </div>
         </section>
+
         <section id="Resources" class="dark">
             <h2>Explore Our Resources</h2>
             <div class="cards">
-                <article class="card">
-                   <img src="image/algebra.jpg" alt="Algebra">
-                    <h3>Algebra Essentials</h3>
-                    <p>Notes and worked examples.</p>
-                    <span>Notes · Free</span>
-                </article>
-                <article class="card">
-                    <img src="image/computer.jpg" alt="Laptop showing program code">
-                    <h3>Computer Science Papers</h3>
-                    <p>Past papers with marking schemes.</p>
-                    <span>Past Papers · Free</span>
-                </article>
-                <article class="card">
-                    <img src="image/force.jpg" alt="Physics equipment on a desk">
-                    <h3>Motion and Forces</h3>
-                    <p>A short video lesson series.</p>
-                    <span>Video · Free</span>
-                </article>
-                <article class="card">
-                    <img src="image/essay.jpg" alt="Person writing an essay">
-                    <h3>Essay Writing Guide</h3>
-                    <p>Plan, write and edit a strong essay.</p>
-                    <span>Study Guide · Free</span>
-                </article>
-                <article class="card">
-                    <img src="image/cell.jpg" alt="Microscope in a biology lab">
-                    <h3>Cell Biology Quizzes</h3>
-                    <p>Timed practice quizzes with answers.</p>
-                    <span>Quiz · Free</span>
-                </article>
-                <article class="card">
-                    <img src="image/report.jpg" alt="Team planning on a whiteboard">
-                    <h3>Report Templates</h3>
-                    <p>Ready-made layouts for reports.</p>
-                    <span>Templates · Free</span>
-                </article>
+                <?php foreach ($courses as $course): ?>
+                    <article class="card">
+                        <img src="<?= $course['image'] ?>" alt="<?= $course['alt'] ?>">
+                        <h3><?= $course['title'] ?></h3>
+                        <p><?= $course['description'] ?></p>
+                        <span><?= $course['category']['Type'] ?> · Free</span>
+                    </article>
+                <?php endforeach; ?>
             </div>
+
+            <h2>Beginner Courses</h2>
+            <div class="cards">
+                <?php foreach ($beginnerCourses as $course): ?>
+                    <article class="card">
+                        <img src="<?= $course['image'] ?>" alt="<?= $course['alt'] ?>">
+                        <h3><?= $course['title'] ?></h3>
+                        <p><?= $course['description'] ?></p>
+                        <span><?= $course['category']['Type'] ?> · Free</span>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+
+            <h2>Course at a glance</h2>
+            <ul>
+                <?php foreach ($summaries as $line): ?>
+                    <li><?= $line ?></li>
+                <?php endforeach; ?>
+            </ul>
+
+            <p>Total study time: <?= formatDuration($totalWeeks) ?></p>
         </section>
+
         <section id="Media">
             <h2>Learn Anywhere</h2>
             <div class="media-layout">
@@ -118,13 +169,14 @@
                     </ul>
                     <h3>Useful Links</h3>
                     <ul>
-                        <li><a href="https://dribbble.com/shots/23022559-Learning-website-design" target="_blank">Dribble</a></li>
+                        <li><a href="https://dribbble.com/shots/23022559-Learning-website-design" target="_blank">Dribbble</a></li>
                         <li><a href="https://youtu.be/hKB-YGF14SY?si=-I7E7x4fLeVOiJ-l" target="_blank">YT_Course</a></li>
                     </ul>
                 </aside>
             </div>
         </section>
     </main>
+
     <footer id="Contact">
         <div class="footer-grid">
             <div>
