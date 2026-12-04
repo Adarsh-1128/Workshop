@@ -1,6 +1,5 @@
 <?php
 require_once 'functions.php';
-require_once 'functions.php';
 
 $courses = [
     [
@@ -8,46 +7,67 @@ $courses = [
         "description" => "Notes and worked examples.",
         "image" => "image/algebra.jpg",
         "alt" => "Algebra equations on a notebook",
-        "category" => ["Type" => "Notes", "Level" => "Beginner", "Length" => "4 weeks"]
+        "Type" => "Notes",
+        "Length" => "4 weeks"
     ],
     [
         "title" => "Computer Science Papers",
         "description" => "Past papers with marking schemes.",
         "image" => "image/computer.jpg",
         "alt" => "Laptop showing program code",
-        "category" => ["Type" => "Past Papers", "Level" => "Intermediate", "Length" => "6 weeks"]
+        "Type" => "Past Papers",
+        "Length" => "6 weeks"
     ],
     [
         "title" => "Motion and Forces",
         "description" => "A short video lesson series.",
         "image" => "image/force.jpg",
         "alt" => "Physics equipment on a desk",
-        "category" => ["Type" => "Video", "Level" => "Beginner", "Length" => "3 weeks"]
+        "Type" => "Video",
+        "Length" => "3 weeks"
     ],
     [
         "title" => "Essay Writing Guide",
         "description" => "Plan, write and edit a strong essay.",
         "image" => "image/essay.jpg",
         "alt" => "Person writing an essay",
-        "category" => ["Type" => "Study Guide", "Level" => "Beginner", "Length" => "2 weeks"]
+        "Type" => "Study Guide",
+        "Length" => "2 weeks"
     ],
     [
         "title" => "Cell Biology Quizzes",
         "description" => "Timed practice quizzes with answers.",
         "image" => "image/cell.jpg",
         "alt" => "Microscope in a biology lab",
-        "category" => ["Type" => "Quiz", "Level" => "Advanced", "Length" => "5 weeks"]
+        "Type" => "Quiz",
+        "Length" => "5 weeks"
     ],
     [
         "title" => "Report Templates",
         "description" => "Ready-made layouts for reports.",
         "image" => "image/report.jpg",
         "alt" => "Team planning on a whiteboard",
-        "category" => ["Type" => "Templates", "Level" => "Intermediate", "Length" => "1 week"]
+        "Type" => "Templates",
+        "Length" => "1 week"
     ],
 ];
 
-$beginnerCourses = getCoursesByLevel($courses, "Beginner");
+function renderCourseCard($course)
+{
+    ?>
+    <article class="card">
+        <img src="<?= htmlspecialchars($course['image']) ?>" alt="<?= htmlspecialchars($course['alt']) ?>">
+        <h3><?= htmlspecialchars($course['title']) ?></h3>
+        <p><?= htmlspecialchars($course['description']) ?></p>
+        <div class="meta">
+            <span class="tag"><?= htmlspecialchars($course['Type']) ?></span>
+            <span class="tag"><?= htmlspecialchars($course['Length']) ?></span>
+            <span class="tag free">Free</span>
+        </div>
+    </article>
+    <?php
+}
+
 $summaries = getCourseSummaries($courses);
 $totalWeeks = getTotalWeeks($courses);
 ?>
@@ -114,31 +134,14 @@ $totalWeeks = getTotalWeeks($courses);
             <h2>Explore Our Resources</h2>
             <div class="cards">
                 <?php foreach ($courses as $course): ?>
-                    <article class="card">
-                        <img src="<?= $course['image'] ?>" alt="<?= $course['alt'] ?>">
-                        <h3><?= $course['title'] ?></h3>
-                        <p><?= $course['description'] ?></p>
-                        <span><?= $course['category']['Type'] ?> · Free</span>
-                    </article>
+                    <?php renderCourseCard($course); ?>
                 <?php endforeach; ?>
             </div>
 
-            <h2>Beginner Courses</h2>
-            <div class="cards">
-                <?php foreach ($beginnerCourses as $course): ?>
-                    <article class="card">
-                        <img src="<?= $course['image'] ?>" alt="<?= $course['alt'] ?>">
-                        <h3><?= $course['title'] ?></h3>
-                        <p><?= $course['description'] ?></p>
-                        <span><?= $course['category']['Type'] ?> · Free</span>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-
-            <h2>Course at a glance</h2>
+            <h2 class="sub-heading">Course at a glance</h2>
             <ul>
                 <?php foreach ($summaries as $line): ?>
-                    <li><?= $line ?></li>
+                    <li><?= htmlspecialchars($line) ?></li>
                 <?php endforeach; ?>
             </ul>
 
