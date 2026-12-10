@@ -7,42 +7,54 @@ $featuredCourses = [
         "description" => "Notes and worked examples.",
         "image" => "image/algebra.jpg",
         "alt" => "Algebra equations on a notebook",
-        "category" => ["Type" => "Notes", "Level" => "Beginner", "Length" => "4 weeks"]
+        "type" => "Notes",
+        "level" => "Beginner",
+        "length" => "4 weeks"
     ],
     [
         "title" => "Computer Science Papers",
         "description" => "Past papers with marking schemes.",
         "image" => "image/computer.jpg",
         "alt" => "Laptop showing program code",
-        "category" => ["Type" => "Past Papers", "Level" => "Intermediate", "Length" => "6 weeks"]
+        "type" => "Past Papers",
+        "level" => "Intermediate",
+        "length" => "6 weeks"
     ],
     [
         "title" => "Motion and Forces",
         "description" => "A short video lesson series.",
         "image" => "image/force.jpg",
         "alt" => "Physics equipment on a desk",
-        "category" => ["Type" => "Video", "Level" => "Beginner", "Length" => "3 weeks"]
+        "type" => "Video",
+        "level" => "Beginner",
+        "length" => "3 weeks"
     ],
     [
         "title" => "Essay Writing Guide",
         "description" => "Plan, write and edit a strong essay.",
         "image" => "image/essay.jpg",
         "alt" => "Person writing an essay",
-        "category" => ["Type" => "Study Guide", "Level" => "Beginner", "Length" => "2 weeks"]
+        "type" => "Study Guide",
+        "level" => "Beginner",
+        "length" => "2 weeks"
     ],
     [
         "title" => "Cell Biology Quizzes",
         "description" => "Timed practice quizzes with answers.",
         "image" => "image/cell.jpg",
         "alt" => "Microscope in a biology lab",
-        "category" => ["Type" => "Quiz", "Level" => "Intermediate", "Length" => "5 weeks"]
+        "type" => "Quiz",
+        "level" => "Intermediate",
+        "length" => "5 weeks"
     ],
     [
         "title" => "Report Templates",
         "description" => "Ready-made layouts for reports.",
         "image" => "image/report.jpg",
         "alt" => "Team planning on a whiteboard",
-        "category" => ["Type" => "Templates", "Level" => "Beginner", "Length" => "1 week"]
+        "type" => "Templates",
+        "level" => "Beginner",
+        "length" => "1 week"
     ],
 ];
 
@@ -66,6 +78,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
         <a href="#Home" class="brand">StudyNest</a>
         <input type="checkbox" id="menu-toggle">
         <label for="menu-toggle" class="menu-btn">&#9776;</label>
+
         <nav>
             <ul>
                 <li><a href="#Home">Home</a></li>
@@ -75,6 +88,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                 <li><a href="#Contact">Contact</a></li>
             </ul>
         </nav>
+
         <a href="#" class="login">Log in</a>
     </header>
 
@@ -85,6 +99,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                 <p>Notes, past papers, video lessons and practice quizzes for every subject.</p>
                 <a href="#Resources" class="btn">Get Started</a>
             </div>
+
             <figure>
                 <img src="image/top.webp" alt="Students studying together at a table">
                 <figcaption>Students sharing notes in a study group.</figcaption>
@@ -93,15 +108,18 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
         <section id="About">
             <h2>Why StudyNest?</h2>
+
             <div class="features">
                 <article>
                     <h3>Notes and guides</h3>
                     <p>Clear notes written by top students and checked by teachers.</p>
                 </article>
+
                 <article>
                     <h3>Video lessons</h3>
                     <p>Step-by-step videos that explain the hard topics.</p>
                 </article>
+
                 <article>
                     <h3>Practice papers</h3>
                     <p>Past papers and quizzes to test yourself before exams.</p>
@@ -111,15 +129,17 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
         <section id="Resources" class="dark">
             <h2>Explore Our Resources</h2>
+
             <div class="cards">
                 <?php foreach ($featuredCourses as $course): ?>
                     <article class="card">
                         <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
                         <h3><?= $course["title"] ?></h3>
                         <p><?= $course["description"] ?></p>
+
                         <div class="meta">
-                            <span class="tag"><?= $course["category"]["Type"] ?></span>
-                            <span class="tag"><?= $course["category"]["Length"] ?></span>
+                            <span class="tag"><?= $course["type"] ?></span>
+                            <span class="tag"><?= $course["length"] ?></span>
                             <span class="tag free">Free</span>
                         </div>
                     </article>
@@ -127,15 +147,17 @@ $totalWeeks = getTotalWeeks($featuredCourses);
             </div>
 
             <h2 class="sub-heading">Beginner Courses</h2>
+
             <div class="cards">
                 <?php foreach ($beginnerCourses as $course): ?>
                     <article class="card">
                         <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
                         <h3><?= $course["title"] ?></h3>
                         <p><?= $course["description"] ?></p>
+
                         <div class="meta">
-                            <span class="tag"><?= $course["category"]["Type"] ?></span>
-                            <span class="tag"><?= $course["category"]["Length"] ?></span>
+                            <span class="tag"><?= $course["type"] ?></span>
+                            <span class="tag"><?= $course["length"] ?></span>
                             <span class="tag free">Free</span>
                         </div>
                     </article>
@@ -143,6 +165,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
             </div>
 
             <h2 class="sub-heading">Course at a glance</h2>
+
             <ul>
                 <?php foreach ($courseSummaries as $line): ?>
                     <li><?= $line ?></li>
@@ -154,6 +177,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
         <section id="Media">
             <h2>Learn Anywhere</h2>
+
             <div class="media-layout">
                 <div>
                     <h3>Sample video lesson</h3>
@@ -161,12 +185,14 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                         <source src="videos/JavaScript in 100 Seconds.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
+
                     <h3>Study tip of the day</h3>
                     <audio controls>
                         <source src="audio/motivation.mp3" type="audio/mpeg">
                         Your browser does not support the audio tag.
                     </audio>
                 </div>
+
                 <aside>
                     <h3>Announcements</h3>
                     <ul>
@@ -174,10 +200,19 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                         <li>New physics videos added.</li>
                         <li>Study groups open Friday.</li>
                     </ul>
+
                     <h3>Useful Links</h3>
                     <ul>
-                        <li><a href="https://dribbble.com/shots/23022559-Learning-website-design" target="_blank">Dribbble</a></li>
-                        <li><a href="https://youtu.be/hKB-YGF14SY?si=-I7E7x4fLeVOiJ-l" target="_blank">YT_Course</a></li>
+                        <li>
+                            <a href="https://dribbble.com/shots/23022559-Learning-website-design" target="_blank">
+                                Dribbble
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://youtu.be/hKB-YGF14SY?si=-I7E7x4fLeVOiJ-l" target="_blank">
+                                YT_Course
+                            </a>
+                        </li>
                     </ul>
                 </aside>
             </div>
@@ -190,6 +225,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                 <h3>StudyNest</h3>
                 <p>A free home for student learning resources.</p>
             </div>
+
             <div>
                 <h3>Explore</h3>
                 <ul>
@@ -197,6 +233,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                     <li><a href="#Media">Media</a></li>
                 </ul>
             </div>
+
             <div>
                 <h3>Contact</h3>
                 <ul>
@@ -205,6 +242,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                 </ul>
             </div>
         </div>
+
         <p class="copyright">&copy; 2026 StudyNest. All rights reserved.</p>
     </footer>
 </body>
