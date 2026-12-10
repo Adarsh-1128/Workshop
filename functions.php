@@ -9,14 +9,14 @@ function getCoursesByLevel($courses, $level)
 {
     return array_filter(
         $courses,
-        fn($course) => $course["category"]["Level"] === $level
+        fn($course) => $course["level"] === $level
     );
 }
 
 function getCourseSummaries($courses)
 {
     return array_map(
-        fn($course) => $course["title"] . " (" . $course["category"]["Length"] . ")",
+        fn($course) => $course["title"] . " (" . $course["length"] . ")",
         $courses
     );
 }
@@ -25,7 +25,7 @@ function getTotalWeeks($courses)
 {
     return array_reduce(
         $courses,
-        fn($total, $course) => $total + (int) $course["category"]["Length"],
+        fn($total, $course) => $total + (int) $course["length"],
         0
     );
 }
