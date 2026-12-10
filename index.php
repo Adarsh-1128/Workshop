@@ -1,4 +1,79 @@
-<html>
+<?php
+require_once 'functions.php';
+
+$courses = [
+    [
+        "title" => "Algebra Essentials",
+        "description" => "Notes and worked examples.",
+        "image" => "image/algebra.jpg",
+        "alt" => "Algebra equations on a notebook",
+        "Type" => "Notes",
+        "Length" => "4 weeks"
+    ],
+    [
+        "title" => "Computer Science Papers",
+        "description" => "Past papers with marking schemes.",
+        "image" => "image/computer.jpg",
+        "alt" => "Laptop showing program code",
+        "Type" => "Past Papers",
+        "Length" => "6 weeks"
+    ],
+    [
+        "title" => "Motion and Forces",
+        "description" => "A short video lesson series.",
+        "image" => "image/force.jpg",
+        "alt" => "Physics equipment on a desk",
+        "Type" => "Video",
+        "Length" => "3 weeks"
+    ],
+    [
+        "title" => "Essay Writing Guide",
+        "description" => "Plan, write and edit a strong essay.",
+        "image" => "image/essay.jpg",
+        "alt" => "Person writing an essay",
+        "Type" => "Study Guide",
+        "Length" => "2 weeks"
+    ],
+    [
+        "title" => "Cell Biology Quizzes",
+        "description" => "Timed practice quizzes with answers.",
+        "image" => "image/cell.jpg",
+        "alt" => "Microscope in a biology lab",
+        "Type" => "Quiz",
+        "Length" => "5 weeks"
+    ],
+    [
+        "title" => "Report Templates",
+        "description" => "Ready-made layouts for reports.",
+        "image" => "image/report.jpg",
+        "alt" => "Team planning on a whiteboard",
+        "Type" => "Templates",
+        "Length" => "1 week"
+    ],
+];
+
+function renderCourseCard($course)
+{
+    ?>
+    <article class="card">
+        <img src="<?= htmlspecialchars($course['image']) ?>" alt="<?= htmlspecialchars($course['alt']) ?>">
+        <h3><?= htmlspecialchars($course['title']) ?></h3>
+        <p><?= htmlspecialchars($course['description']) ?></p>
+        <div class="meta">
+            <span class="tag"><?= htmlspecialchars($course['Type']) ?></span>
+            <span class="tag"><?= htmlspecialchars($course['Length']) ?></span>
+            <span class="tag free">Free</span>
+        </div>
+    </article>
+    <?php
+}
+
+$summaries = getCourseSummaries($courses);
+$totalWeeks = getTotalWeeks($courses);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
@@ -8,7 +83,6 @@
 </head>
 
 <body>
-    <?require_once "data.php"?>
     <header>
         <a href="#Home" class="brand">StudyNest</a>
         <input type="checkbox" id="menu-toggle">
@@ -24,6 +98,7 @@
         </nav>
         <a href="#" class="login">Log in</a>
     </header>
+
     <main>
         <section id="Home" class="hero">
             <div class="hero-text">
@@ -36,6 +111,7 @@
                 <figcaption>Students sharing notes in a study group.</figcaption>
             </figure>
         </section>
+
         <section id="About">
             <h2>Why StudyNest?</h2>
             <div class="features">
@@ -53,19 +129,25 @@
                 </article>
             </div>
         </section>
+
         <section id="Resources" class="dark">
             <h2>Explore Our Resources</h2>
             <div class="cards">
-                <? foreach($courses as $course):?>
-                <article class="card">
-                   <img src='<?= $course["image"]?>' alt="Algebra" >
-                    <h3><?= $course["title"]?></h3>
-                    <p><?= $course["description"]?></p>
-                    <span><?= $course["type"]?></span>
-                </article>
-                <?endforeach;?>
+                <?php foreach ($courses as $course): ?>
+                    <?php renderCourseCard($course); ?>
+                <?php endforeach; ?>
             </div>
+
+            <h2 class="sub-heading">Course at a glance</h2>
+            <ul>
+                <?php foreach ($summaries as $line): ?>
+                    <li><?= htmlspecialchars($line) ?></li>
+                <?php endforeach; ?>
+            </ul>
+
+            <p>Total study time: <?= formatDuration($totalWeeks) ?></p>
         </section>
+
         <section id="Media">
             <h2>Learn Anywhere</h2>
             <div class="media-layout">
@@ -90,13 +172,14 @@
                     </ul>
                     <h3>Useful Links</h3>
                     <ul>
-                        <li><a href="https://dribbble.com/shots/23022559-Learning-website-design" target="_blank">Dribble</a></li>
+                        <li><a href="https://dribbble.com/shots/23022559-Learning-website-design" target="_blank">Dribbble</a></li>
                         <li><a href="https://youtu.be/hKB-YGF14SY?si=-I7E7x4fLeVOiJ-l" target="_blank">YT_Course</a></li>
                     </ul>
                 </aside>
             </div>
         </section>
     </main>
+
     <footer id="Contact">
         <div class="footer-grid">
             <div>
@@ -121,4 +204,5 @@
         <p class="copyright">&copy; 2026 StudyNest. All rights reserved.</p>
     </footer>
 </body>
+
 </html>
